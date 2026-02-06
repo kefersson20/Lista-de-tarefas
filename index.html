@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Tarefas</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"] {
+      width: 70%;
+      padding: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 9px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .concluida {
+      text-decoration: line-through;
+      color: gray;
+      font-style: italic;
+    }
+
+    .nao-concluida {
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Lista de Tarefas</h1>
+
+    <input type="text" id="descricao" placeholder="Digite a tarefa">
+    <button onclick="adicionarTarefa()">Adicionar</button>
+
+    <ul id="listaTarefas"></ul>
+  </div>
+
+  <script>
+    // Array de objetos Tarefa
+    let tarefas = [];
+
+    function adicionarTarefa() {
+      const input = document.getElementById("descricao");
+      const texto = input.value.trim();
+
+      if (texto === "") {
+        alert("Digite uma descrição!");
+        return;
+      }
+
+      const novaTarefa = {
+        descricao: texto,
+        status: false
+      };
+
+      tarefas.push(novaTarefa);
+      input.value = "";
+      renderizarTarefas();
+    }
+
+    function alterarStatus(index) {
+      tarefas[index].status = !tarefas[index].status;
+      renderizarTarefas();
+    }
+
+    function renderizarTarefas() {
+      const lista = document.getElementById("listaTarefas");
+      lista.innerHTML = "";
+
+      tarefas.forEach((tarefa, index) => {
+        const li = document.createElement("li");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = tarefa.status;
+        checkbox.onclick = () => alterarStatus(index);
+
+        const span = document.createElement("span");
+        span.textContent = tarefa.descricao;
+        span.className = tarefa.status ? "concluida" : "nao-concluida";
+
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        lista.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
